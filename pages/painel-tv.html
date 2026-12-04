@@ -600,6 +600,102 @@
     .campanha-titulo{ font-size:28px; max-width:20ch; }
     .campanha-overlay{ background:linear-gradient(180deg, rgba(5,11,24,.2) 0%, rgba(5,11,24,.88) 70%); }
   }
+
+  /* ===== Camada de acabamento (alinhamento + visual moderno) ===== */
+  :root{
+    --gut:clamp(16px,1.7vw,26px);          /* margem interna única: texto dos blocos alinha com o do cabeçalho */
+    --r-card:clamp(20px,1.7vw,30px);
+    --r-box:clamp(14px,1.2vw,20px);
+    --glass:linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.025) 55%, rgba(255,255,255,.04));
+    --glass-box:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.025));
+    --hairline:rgba(255,255,255,.10);
+    --shadow-card:0 24px 60px -24px rgba(0,0,0,.65), 0 2px 0 rgba(255,255,255,.04) inset;
+  }
+  .kiosk{ gap:clamp(12px,1.6vh,22px); }
+
+  /* Rodapé: 3 colunas reais -> data/hora/clima ficam exatamente no centro */
+  .kiosk-footer{
+    display:grid; grid-template-columns:1fr auto auto 1fr; align-items:center; gap:clamp(14px,2vw,32px);
+    background:var(--glass); border-color:var(--hairline); border-radius:var(--r-box);
+    padding:clamp(10px,1.3vh,16px) var(--gut); box-shadow:var(--shadow-card);
+  }
+  .kiosk-footer-status{ justify-self:start; }
+  .kiosk-footer-mid{ justify-self:center; }
+  .kiosk-footer-brand{ justify-self:end; }
+  .kiosk-footer-weather{ justify-self:center; padding-left:clamp(14px,2vw,32px); border-left:1px solid var(--hairline); }
+  .kiosk-footer-time{ padding:2px 12px; border-radius:10px; background:rgba(255,255,255,.06); border:1px solid var(--hairline); }
+
+  /* Cartão principal */
+  .tv-card{
+    background:var(--glass); border-color:var(--hairline); border-radius:var(--r-card);
+    padding:clamp(18px,2.4vh,34px) var(--gut); box-shadow:var(--shadow-card);
+    gap:0;
+  }
+  .tv-card::before{ opacity:.7; background:radial-gradient(640px 320px at 100% 0%, var(--accent-glow,var(--ipv-glow)), transparent 70%), radial-gradient(420px 220px at 0% 100%, rgba(255,255,255,.035), transparent 70%); }
+  .tv-card-head{ gap:14px; padding-bottom:clamp(2px,.6vh,8px); }
+  .tv-tag{ box-shadow:0 0 22px var(--accent-glow); letter-spacing:.1em; }
+  .tv-card-head h2{ letter-spacing:.06em; }
+  .tv-badge{ background:rgba(255,255,255,.05); border-color:var(--hairline); backdrop-filter:blur(6px); }
+
+  /* Número principal alinhado à mesma margem dos blocos abaixo */
+  .tv-hero-row{ align-items:center; margin-top:clamp(8px,1.2vh,16px); gap:clamp(20px,2.4vw,40px); }
+  .tv-hero{ letter-spacing:-.035em; line-height:.86; margin-left:-.04em; text-shadow:0 0 60px var(--accent-glow), 0 8px 30px rgba(0,0,0,.35); }
+  .tv-hero-side{ padding-bottom:0; gap:6px; border-left:2px solid var(--hairline); padding-left:clamp(16px,1.6vw,26px); align-self:center; }
+  .tv-hero-label{ color:rgba(226,234,250,.78); }
+  .tv-trend{ background:rgba(255,255,255,.06); border:1px solid var(--hairline); padding:4px 12px; border-radius:999px; width:fit-content; }
+
+  /* Faixa "mês a mês" */
+  .tv-mes-row{
+    background:var(--glass-box); border-color:var(--hairline); border-radius:var(--r-box);
+    padding:clamp(12px,1.7vh,20px) var(--gut); gap:var(--gut); margin-top:clamp(12px,1.8vh,22px);
+  }
+  .tv-mes-row::before{ content:""; position:absolute; left:0; top:18%; bottom:18%; width:4px; border-radius:0 4px 4px 0; background:var(--accent); box-shadow:0 0 14px var(--accent-glow); }
+  .tv-mes-progress{ height:4px; }
+
+  /* Chips: mesma largura, mesma altura, mesma margem de texto */
+  .tv-chips{ gap:var(--gut); margin-top:clamp(12px,1.8vh,22px); align-items:stretch; }
+  .tv-chip{
+    background:var(--glass-box); border-color:var(--hairline); border-radius:var(--r-box);
+    padding:clamp(14px,1.9vh,24px) var(--gut); position:relative; overflow:hidden; justify-content:space-between;
+  }
+  .tv-chip::before{ content:""; position:absolute; left:0; top:0; right:0; height:3px; background:var(--chip-c, rgba(255,255,255,.18)); opacity:.9; }
+  .tv-chip-green{ --chip-c:var(--green); } .tv-chip-amber{ --chip-c:var(--amber); } .tv-chip-red{ --chip-c:var(--red); } .tv-chip-tcgl{ --chip-c:var(--km); }
+  .tv-chip-value{ line-height:1; }
+
+  /* Gráfico: nunca fica achatado */
+  .tv-chart-wrap{
+    min-height:clamp(150px,24vh,420px); margin-top:clamp(12px,1.8vh,22px);
+    background:var(--glass-box); border:1px solid var(--hairline); border-radius:var(--r-box);
+    padding:clamp(10px,1.4vh,18px) var(--gut);
+  }
+  .tv-chart-head{ margin-bottom:clamp(6px,1vh,12px); }
+
+  /* Ao vivo: rosca e cartões de contexto com a mesma altura e grade */
+  .tv-live-lower{ gap:var(--gut); margin-top:clamp(12px,1.8vh,22px); align-items:stretch; }
+  .tv-live-donut{ background:var(--glass-box); border-color:var(--hairline); border-radius:var(--r-box); }
+  .tv-live-context{ gap:var(--gut); grid-auto-rows:1fr; align-items:stretch; }
+  .tv-live-context-chip{ background:var(--glass-box); border-color:var(--hairline); border-radius:var(--r-box); padding:clamp(12px,1.6vh,22px) var(--gut); position:relative; overflow:hidden; }
+  .tv-live-context-chip::before{ content:""; position:absolute; left:0; top:22%; bottom:22%; width:3px; border-radius:0 3px 3px 0; background:var(--accent); opacity:.9; }
+  .tv-live-donut-value{ font-size:clamp(30px,3.2vw,56px); }
+
+  /* Previsão do tempo */
+  .tv-forecast-days{ gap:var(--gut); }
+  .tv-forecast-day{ background:var(--glass-box); border-color:var(--hairline); border-radius:var(--r-box); padding:clamp(12px,1.8vh,22px) 10px; }
+
+  /* Telas baixas (768p ou menos): compacta sem cortar */
+  @media (max-height:800px){
+    .tv-hero{ font-size:clamp(72px,8.4vw,150px); }
+    .tv-chip-value{ font-size:clamp(28px,3.2vw,52px); }
+    .tv-mes-value{ font-size:clamp(30px,3.6vw,56px); }
+    .tv-chart-wrap{ min-height:clamp(130px,22vh,300px); }
+  }
+  /* Tela vertical */
+  @media (orientation:portrait){
+    .kiosk-footer{ grid-template-columns:1fr; justify-items:center; text-align:center; }
+    .kiosk-footer-status,.kiosk-footer-brand,.kiosk-footer-weather{ justify-self:center; border-left:0; padding-left:0; }
+    .tv-live-lower{ grid-template-columns:1fr; }
+    .tv-chips{ flex-wrap:wrap; } .tv-chip{ flex:1 1 40%; }
+  }
 </style>
 <link rel="stylesheet" href="../assets/css/portal-visual.css?v=20261030pend1">
 <script src="../assets/js/theme-toggle.js?v=20261030sess1" defer></script>
@@ -811,7 +907,7 @@
               <canvas id="liveDonutChart"></canvas>
               <div class="tv-live-donut-center">
                 <div class="tv-live-donut-value" id="liveDonutTotal">--</div>
-                <div class="tv-live-donut-label">em rota</div>
+                <div class="tv-live-donut-label" id="liveDonutLabel">em rota</div>
               </div>
             </div>
             <div class="tv-live-context">
@@ -1507,7 +1603,7 @@ const KM = (function () {
    Módulo Ao Vivo (tempo real, somente TCGL)
 ============================================================ */
 const LIVE = (function () {
-  const REFRESH_MS = 3 * 60 * 1000; // atualização da página ao vivo a cada 3 min
+  const REFRESH_MS = 30 * 1000; // tempo real: atualiza a cada 30 s
   const ADIANTADO_SEG = 120, ATRASADO_SEG = 360;
   const CODIGOS_OCIOSO = new Set(["PI", "DH", "PO"]);
   const CODIGOS_FORA_SERVICO = new Set(["U"]);
@@ -1524,6 +1620,33 @@ const LIVE = (function () {
     fonte: null
   };
 
+  /* Fonte de TEMPO REAL (a mesma da página Performance em Tempo Real): API do mapa, sem login,
+     indicador da garagem TCGL. Vem primeiro; AWS/arquivo ficam de reserva. */
+  const MAPA = {
+    url: "https://londrisul.online/relatorios/mapa/api.php?chave=" + encodeURIComponent("Pontualidade@2026"),
+    timeoutMs: 8000
+  };
+  async function buscarPerformanceMapa() {
+    const ctl = new AbortController();
+    const to = setTimeout(() => ctl.abort(), MAPA.timeoutMs);
+    try {
+      const res = await fetch(MAPA.url + "&t=" + Date.now(), { cache: "no-store", signal: ctl.signal });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const p = await res.json();
+      if (!p || p.ok === false) throw new Error((p && p.erro) || "API inválida");
+      const garagens = Array.isArray(p.garagens) ? p.garagens : [];
+      const g = garagens.find((x) => String((x && x.nome) || "").toUpperCase().includes("TCGL") || Number(x && x.id) === 9);
+      if (!g) return null;
+      const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : null; };
+      const ok = num(g.onTimePercent);
+      if (ok == null) return null;
+      return {
+        indices: { noHorario: ok, atrasado: num(g.latePercent) ?? 0, adiantado: num(g.earlyPercent) ?? 0 },
+        geradoEm: new Date().toISOString()
+      };
+    } finally { clearTimeout(to); }
+  }
+
   async function buscarPerformanceAws() {
     const mod = await import("../assets/js/portal-aws-config.js");
     const snap = await mod.carregarSnapshotAws(PERFORMANCE.rotaAws, { timeoutMs: 12000 });
@@ -1536,6 +1659,7 @@ const LIVE = (function () {
   }
   async function carregarPerformanceOficial() {
     const tentativas = [
+      { fonte: "mapa", fn: buscarPerformanceMapa },
       { fonte: "aws", fn: buscarPerformanceAws },
       { fonte: "estatico", fn: buscarPerformanceEstatica }
     ];
@@ -1608,6 +1732,7 @@ const LIVE = (function () {
   }
 
   async function carregar() {
+    const perfPromise = carregarPerformanceOficial(); // em paralelo com o Clever
     // Contexto da frota (produtivo/ocioso/fora de serviço) continua vindo do Clever
     // ao vivo — o indicador de performance oficial não tem essa granularidade por veículo.
     let tcglTotal = 0, produtivo = 0, ocioso = 0, foraServico = 0;
@@ -1652,7 +1777,7 @@ const LIVE = (function () {
     // (mesmo dado do botão "Performance" no Monitoramento Ao Vivo — OTP/CAD, com
     // cascata AWS -> arquivo estático). Cai na estimativa local pelo Clever só se
     // nenhuma das duas origens oficiais responder.
-    await carregarPerformanceOficial();
+    await perfPromise;
     const oficial = PERFORMANCE.dados;
     let noHorario, atrasado, adiantado, comPontualidade;
 
@@ -1663,18 +1788,25 @@ const LIVE = (function () {
       comPontualidade = null; // percentuais oficiais, não contagem de veículos
 
       document.getElementById("liveHeroValor").textContent = formatPct(noHorario);
-      document.getElementById("liveHeroLabel").textContent = "No horário (oficial TCGL)";
-      document.getElementById("liveContagem").textContent = "Índice de performance OTP/CAD";
-      const via = PERFORMANCE.fonte === "aws" ? "via AWS" : "via arquivo";
-      document.getElementById("liveFonte").textContent = "Apurado " + formatarMomentoPerf(oficial.geradoEm || oficial.atualizadoEm) + " · " + via;
+      const tempoReal = PERFORMANCE.fonte === "mapa";
+      const subOficial = tempoReal ? "TEMPO REAL" : "OTP/CAD";
+      document.getElementById("liveHeroLabel").textContent = tempoReal ? "No horário · TCGL" : "No horário (oficial TCGL)";
+      document.getElementById("liveContagem").textContent = tempoReal ? "Performance em tempo real" : "Índice de performance OTP/CAD";
+      if (tempoReal) {
+        document.getElementById("liveFonte").textContent = "Mapa ao vivo · lido às " + new Date().toLocaleTimeString("pt-BR");
+      } else {
+        const via = PERFORMANCE.fonte === "aws" ? "via AWS" : "via arquivo";
+        document.getElementById("liveFonte").textContent = "Apurado " + formatarMomentoPerf(oficial.geradoEm || oficial.atualizadoEm) + " · " + via;
+      }
 
       document.getElementById("liveChipNoHorario").textContent = formatPct(noHorario);
       document.getElementById("liveChipAtrasado").textContent = formatPct(atrasado);
       document.getElementById("liveChipAdiantado").textContent = formatPct(adiantado);
-      document.getElementById("liveChipNoHorarioPct").textContent = "OTP/CAD";
-      document.getElementById("liveChipAtrasadoPct").textContent = "OTP/CAD";
-      document.getElementById("liveChipAdiantadoPct").textContent = "OTP/CAD";
+      document.getElementById("liveChipNoHorarioPct").textContent = subOficial;
+      document.getElementById("liveChipAtrasadoPct").textContent = subOficial;
+      document.getElementById("liveChipAdiantadoPct").textContent = subOficial;
       document.getElementById("liveDonutTotal").textContent = formatPct(noHorario);
+      document.getElementById("liveDonutLabel").textContent = "no horário";
     } else {
       comPontualidade = noHorarioLocal + atrasadoLocal + adiantadoLocal;
       noHorario = noHorarioLocal; atrasado = atrasadoLocal; adiantado = adiantadoLocal;
@@ -1692,9 +1824,13 @@ const LIVE = (function () {
       document.getElementById("liveChipAtrasadoPct").textContent = comPontualidade ? formatPct(100 * atrasado / comPontualidade) : "—";
       document.getElementById("liveChipAdiantadoPct").textContent = comPontualidade ? formatPct(100 * adiantado / comPontualidade) : "—";
       document.getElementById("liveDonutTotal").textContent = formatInt(comPontualidade);
+      document.getElementById("liveDonutLabel").textContent = "com leitura de horário";
     }
 
-    if (donutChartRef) donutChartRef.destroy();
+    if (donutChartRef) {
+      donutChartRef.data.datasets[0].data = [noHorario, atrasado, adiantado];
+      donutChartRef.update();
+    } else {
     const ctx = document.getElementById("liveDonutChart").getContext("2d");
     donutChartRef = new Chart(ctx, {
       type: "doughnut",
@@ -1704,6 +1840,7 @@ const LIVE = (function () {
       },
       options: { responsive: true, maintainAspectRatio: false, cutout: "68%", animation: { duration: 400 }, plugins: { legend: { display: false }, tooltip: { enabled: false } } }
     });
+    }
 
     if (oficial || contextoOk) {
       const agora = new Date();
